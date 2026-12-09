@@ -4,9 +4,9 @@ TechConnect Week ’26 üçün CV və vakansiya uyğunluğunu qiymətləndirən 
 
 **Komanda:** Elgün Zalzadə və Turqan Çıraqzadə.
 
-[Orijinal repo](https://github.com/Turqan522/CvMatch-Ai) · [Komandanın demo ünvanı](https://turqan522.github.io/CvMatch-Ai/)
+[Canlı GitHub Pages demosu](https://elgunz1.github.io/cvmatch-ai/) · [Orijinal repo](https://github.com/Turqan522/CvMatch-Ai) · [Komandanın demo ünvanı](https://turqan522.github.io/CvMatch-Ai/)
 
-Bu müstəqil repo orijinal layihənin `d087881` versiyasının mənbə fayllarını ehtiva edir. Orijinal Firebase layihəsinin konfiqurasiyası daşınmayıb. Bulud funksiyalarını işə salmaq üçün öz Firebase Web App məlumatlarını `.env.local` faylında təyin et: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` və lazım olduqda `VITE_FIREBASE_APP_CHECK_SITE_KEY`. Bu reponun öz yayımı aktivləşdirilməyib; orijinal GitHub Pages workflow-u `docs/github-pages-workflow.example.yml` faylında nümunə kimi saxlanılıb.
+Bu müstəqil repo orijinal layihənin `d087881` versiyasının mənbə fayllarını ehtiva edir. Orijinal Firebase layihəsinin konfiqurasiyası daşınmayıb. Bulud funksiyalarını işə salmaq üçün öz Firebase Web App məlumatlarını `.env.local` faylında təyin et: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` və lazım olduqda `VITE_FIREBASE_APP_CHECK_SITE_KEY`. GitHub Pages demosunda CV analizi brauzerdə işləyir; qeydiyyat, bulud sinxronizasiyası və Gemini xülasəsi həmin demoya daxil deyil.
 
 ## Hazır funksiyalar
 
