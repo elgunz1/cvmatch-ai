@@ -1,0 +1,60 @@
+.account-bar nav button[aria-current="page"]{color:#8ef5ce;background:#57d7a31a;border:1px solid #69edb75c;border-radius:9px;padding:8px 10px}
+@media(max-width:760px){.career-page{padding-top:12px}.account-bar nav{width:100%;gap:8px}.account-bar nav button{font-size:12px}}
+
+
+/* Interactive, mutually exclusive dropdowns */
+.account-bar .nav-groups{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.account-bar .nav-group{position:relative;isolation:isolate}
+.account-bar .nav-trigger{display:flex;align-items:center;gap:9px;white-space:nowrap;color:inherit;padding:10px 13px;border:1px solid transparent;border-radius:12px;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.account-bar .nav-trigger:hover,.account-bar .nav-group.is-open>.nav-trigger{color:#82f3c7;background:rgba(95,214,166,.1);border-color:rgba(100,235,183,.28)}
+.account-bar .nav-trigger:hover{transform:translateY(-1px)}
+.account-bar .nav-chevron{display:inline-block;font-size:17px;line-height:1;transition:transform .22s ease}
+.account-bar .nav-group.is-open .nav-chevron{transform:rotate(180deg)}
+.account-bar .nav-dropdown{position:absolute;z-index:500;top:100%;left:0;min-width:245px;max-width:min(85vw,330px);display:grid;gap:3px;padding:10px;border-radius:16px;background:#182a49;border:1px solid rgba(152,182,220,.35);box-shadow:0 22px 48px rgba(0,0,0,.3);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-7px) scale(.98);transform-origin:top left;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.account-bar .nav-group.is-open .nav-dropdown{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.account-bar .nav-dropdown button{width:100%;display:block;text-align:left;padding:11px 13px;color:#dbe6fa;border:1px solid transparent;border-radius:10px;font-size:14px;line-height:1.3;transition:background .16s ease,color .16s ease,transform .16s ease}
+.account-bar .nav-dropdown button:hover,.account-bar .nav-dropdown button:focus-visible{background:rgba(104,224,178,.14);color:#91f7d0;transform:translateX(4px)}
+.account-bar .nav-dropdown button[aria-current="page"]{background:rgba(104,224,178,.17);color:#91f7d0;border-color:rgba(104,224,178,.26)}
+.account-bar .nav-trigger:focus-visible,.account-bar .nav-dropdown button:focus-visible{outline:2px solid #8df4c7;outline-offset:2px}
+.account-bar .nav-ai{white-space:nowrap;transition:color .2s ease,transform .2s ease}
+.account-bar .nav-ai:hover{transform:translateY(-1px)}
+:root[data-theme='saas'] .account-bar .nav-dropdown{background:#fff;color:#17263f;box-shadow:0 18px 42px rgba(16,36,60,.2)}
+:root[data-theme='saas'] .account-bar .nav-dropdown button{color:#263853}
+:root[data-theme='saas'] .account-bar .nav-dropdown button:hover,:root[data-theme='saas'] .account-bar .nav-dropdown button[aria-current="page"]{color:#167b59;background:#e4f9f0}
+@media(max-width:760px){.account-bar .nav-groups{width:100%;gap:6px}.account-bar .nav-trigger{padding:9px 10px}.account-bar .nav-dropdown{min-width:210px}.account-bar .nav-group:last-of-type .nav-dropdown{left:auto;right:0}}
+@media(prefers-reduced-motion:reduce){.account-bar .nav-trigger,.account-bar .nav-chevron,.account-bar .nav-dropdown,.account-bar .nav-dropdown button,.account-bar .nav-ai{transition:none!important;transform:none!important}}
+
+
+/* Keep the navigation stacking context above the page so visible menu entries are clickable. */
+.account-bar{position:relative;z-index:1000;isolation:isolate;overflow:visible}
+.account-bar nav,.account-bar .nav-groups,.account-bar .nav-group{overflow:visible}
+.account-bar .nav-group{z-index:1}
+.account-bar .nav-group.is-open{z-index:1001}
+.account-bar .nav-group .nav-dropdown{z-index:1002;transform:translateY(0) scale(.98)}
+.account-bar .nav-group.is-open .nav-dropdown{transform:translateY(0) scale(1)}
+.account-bar .nav-dropdown a{display:block;position:relative;z-index:1;width:100%;text-align:left;box-sizing:border-box;text-decoration:none;padding:11px 13px;color:#dbe6fa;border:1px solid transparent;border-radius:10px;font-size:14px;line-height:1.3;cursor:pointer;transition:background .16s ease,color .16s ease,transform .16s ease}
+.account-bar .nav-dropdown a:hover,.account-bar .nav-dropdown a:focus-visible{background:rgba(104,224,178,.14);color:#91f7d0;transform:translateX(4px)}
+.account-bar .nav-dropdown a[aria-current="page"]{background:rgba(104,224,178,.17);color:#91f7d0;border-color:rgba(104,224,178,.26)}
+.account-bar .nav-dropdown a:focus-visible{outline:2px solid #8df4c7;outline-offset:2px}
+:root[data-theme='saas'] .account-bar .nav-dropdown a{color:#263853}
+:root[data-theme='saas'] .account-bar .nav-dropdown a:hover,:root[data-theme='saas'] .account-bar .nav-dropdown a[aria-current="page"]{color:#167b59;background:#e4f9f0}
+@media(prefers-reduced-motion:reduce){.account-bar .nav-dropdown a{transition:none!important;transform:none!important}}
+
+
+/* Reliable in-flow menu: no floating panel or hover trap */
+.account-bar .nav-groups{display:flex;flex-direction:column;align-items:flex-start;position:relative;gap:0;min-width:0;flex:1}
+.account-bar .nav-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
+.account-bar .nav-tabs .nav-trigger{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:11px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.account-bar .nav-tabs .nav-trigger.is-active{border-color:rgba(101,234,181,.40);color:#81efc4;background:rgba(100,230,175,.10)}
+.account-bar .nav-tabs .nav-trigger.is-active .nav-chevron{transform:rotate(180deg)}
+.account-bar .nav-submenu{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0 2px;padding:12px;border:1px solid rgba(150,180,215,.33);border-radius:14px;background:#192d49;box-shadow:0 9px 24px rgba(0,0,0,.15);width:100%;max-width:100%;box-sizing:border-box;animation:navPanelIn .18s ease-out both}
+.account-bar .nav-submenu a,.account-bar .nav-submenu button{position:relative;display:inline-flex;align-items:center;text-decoration:none;border:1px solid transparent;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.35;color:#dce9fd;background:transparent;cursor:pointer;transition:background .16s ease,transform .16s ease,color .16s ease;white-space:normal}
+.account-bar .nav-submenu a:hover,.account-bar .nav-submenu button:hover,.account-bar .nav-submenu a:focus-visible,.account-bar .nav-submenu button:focus-visible{color:#96f7d3;background:rgba(104,224,178,.15);transform:translateY(-2px)}
+.account-bar .nav-submenu a[aria-current="page"]{color:#90f5cf;background:rgba(104,224,178,.14);border-color:rgba(104,224,178,.25)}
+.account-bar .nav-submenu a:focus-visible,.account-bar .nav-submenu button:focus-visible{outline:2px solid #83f0c4;outline-offset:2px}
+:root[data-theme='saas'] .account-bar .nav-submenu{background:#fff;border-color:#d2dfef}
+:root[data-theme='saas'] .account-bar .nav-submenu a,:root[data-theme='saas'] .account-bar .nav-submenu button{color:#263c57}
+:root[data-theme='saas'] .account-bar .nav-submenu a:hover,:root[data-theme='saas'] .account-bar .nav-submenu a[aria-current="page"]{background:#e2f6ed;color:#177f5b}
+@keyframes navPanelIn{from{opacity:.4;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.account-bar .nav-groups,.account-bar .nav-tabs{width:100%}.account-bar .nav-submenu{width:100%;gap:5px}.account-bar .nav-submenu a{flex:1 1 145px}}
+@media(prefers-reduced-motion:reduce){.account-bar .nav-submenu{animation:none}.account-bar .nav-submenu a,.account-bar .nav-submenu button{transition:none!important;transform:none!important}}
