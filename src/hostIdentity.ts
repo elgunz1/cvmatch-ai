@@ -1,7 +1,7 @@
 import {getUser,handleAuthCallback,type User} from '@netlify/identity';
 
 export const netlifyAccounts=import.meta.env.MODE==='netlify';
-export const netlifyLoginUrl='https://shimmering-puffpuff-f1e6df.netlify.app/';
+export const netlifyLoginUrl='https://cvmatch-az.netlify.app/';
 let initial:ReturnType<typeof start>|undefined;
 async function start(){
   const callback=await handleAuthCallback();
