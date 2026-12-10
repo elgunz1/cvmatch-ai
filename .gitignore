@@ -13,3 +13,5 @@ __pycache__/
 .openai/
 github-upload/
 github-upload.zip
+
+.netlify/
