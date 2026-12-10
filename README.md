@@ -24,7 +24,7 @@ Bu müstəqil repo orijinal layihənin `d087881` versiyasının mənbə fayllar�
 
 ## Netlify (hesabla giriş)
 
-Repo Netlify-a qoşulduqda build əmri və çıxış qovluğu `netlify.toml` faylından oxunur. [Canlı tətbiq](https://shimmering-puffpuff-f1e6df.netlify.app/) Netlify Identity ilə qeydiyyat, e-poçt təsdiqi, giriş və şifrə bərpasını dəstəkləyir. Orijinal Firebase istifadəçi bazası daşınmayıb. CV qaralamaları və müraciətlər bu brauzerdə saxlanılır; Firebase bulud ehtiyat nüsxəsi və Gemini üçün ayrıca konfiqurasiya tələb olunur.
+Repo Netlify-a qoşulduqda build əmri və çıxış qovluğu `netlify.toml` faylından oxunur. [Canlı tətbiq](https://cvmatch-az.netlify.app/) Netlify Identity ilə qeydiyyat, e-poçt təsdiqi, giriş və şifrə bərpasını dəstəkləyir. Orijinal Firebase istifadəçi bazası daşınmayıb. CV qaralamaları və müraciətlər bu brauzerdə saxlanılır; Firebase bulud ehtiyat nüsxəsi və Gemini üçün ayrıca konfiqurasiya tələb olunur.
 
 ## Vercel (statik demo)
 
