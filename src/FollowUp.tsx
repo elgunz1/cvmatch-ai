@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from 'react';
 import {doc,getDoc} from 'firebase/firestore';
-import {getAI,getGenerativeModel,GoogleAIBackend} from 'firebase/ai';
+import {getAI,getGenerativeModel,GoogleAIBackend} from './projectAI';
 import {Bell,CalendarClock,Check,Clipboard,Mail,Send,Sparkles} from 'lucide-react';
 import {db,app} from './firebase';
 import {parseApplications,trackerKey,type Application} from './lib/applications';

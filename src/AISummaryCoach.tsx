@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {getAI,getGenerativeModel,GoogleAIBackend} from 'firebase/ai';
+import {getAI,getGenerativeModel,GoogleAIBackend} from './projectAI';
 import {CheckCircle2,ShieldCheck,Sparkles} from 'lucide-react';
 import {app} from './firebase';
 import {extractSkills} from './lib/scoring';

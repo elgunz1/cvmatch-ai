@@ -12,7 +12,7 @@ const emptyForm=():FormDataState=>({title:'',company:'',url:'',status:'Planlaşd
 function localRead(userId:string){try{return parseApplications(JSON.parse(localStorage.getItem(trackerKey(userId))||'[]'));}catch{return [];}}
 function localWrite(userId:string,items:Application[]){try{localStorage.setItem(trackerKey(userId),JSON.stringify(items));return true;}catch{return false;}}
 function prefilling(){const query=location.hash.split('?')[1]||'';const params=new URLSearchParams(query);return {title:(params.get('title')||'').slice(0,150),company:(params.get('company')||'').slice(0,120),url:safeJobUrl(params.get('url')||'')};}
-export default function Applications({userId,mode}:{userId:string;mode:Mode}){
+export default function Applications({userId,mode,localOnly=false}:{userId:string;mode:Mode;localOnly?:boolean}){
   const [items,setItems]=useState<Application[]>(()=>localRead(userId));
   const [form,setForm]=useState<FormDataState>(()=>({...emptyForm(),...prefilling()}));
   const [editing,setEditing]=useState<string|null>(null);
@@ -23,7 +23,7 @@ export default function Applications({userId,mode}:{userId:string;mode:Mode}){
   const [message,setMessage]=useState('');
   const latest=useRef(items);
   const revision=useRef(0);
-  useEffect(()=>{let active=true;const revisionAtLoad=revision.current;
+  useEffect(()=>{if(localOnly){setSync('local');return;}let active=true;const revisionAtLoad=revision.current;
     void getDoc(doc(db,'users',userId)).then(snapshot=>{
       if(!active)return;
       const cloud=snapshot.data()?.applications;
@@ -33,11 +33,12 @@ export default function Applications({userId,mode}:{userId:string;mode:Mode}){
       else setSync('cloud');
     }).catch(()=>{if(active){setSync('local');setMessage('Bulud sinxronizasiyası əlçatan deyil. Dəyişikliklər bu brauzerdə saxlanılacaq.');}});
     return()=>{active=false;};
-  },[userId]);
+  },[userId,localOnly]);
   const persist=async(next:Application[])=>{
     const safe=next.slice(0,100);revision.current+=1;const current=revision.current;
     latest.current=safe;setItems(safe);
     const localOk=localWrite(userId,safe);
+    if(localOnly){setSync('local');setMessage(localOk?'':'Dəyişiklikləri saxlamaq alınmadı.');return;}
     setSync('saving');setMessage('');
     try{await updateDoc(doc(db,'users',userId),{applications:safe,applicationsUpdatedAt:new Date().toISOString()});if(revision.current===current)setSync('cloud');}
     catch{if(revision.current===current){setSync('local');setMessage(localOk?'Buluda yazmaq alınmadı. Məlumatlar bu brauzerdə qalır; başqa cihazda görünməyə bilər.':'Dəyişiklikləri saxlamaq alınmadı. Brauzer yaddaşını yoxlayın.');}}

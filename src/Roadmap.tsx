@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react';
-import {getAI,getGenerativeModel,GoogleAIBackend} from 'firebase/ai';
+import {getAI,getGenerativeModel,GoogleAIBackend} from './projectAI';
 import {ArrowRight,BookOpen,CheckCircle2,Download,LoaderCircle,Map,RefreshCw,Sparkles,Target} from 'lucide-react';
 import {app} from './firebase';
 import {ROADMAP_ROLES,combinedRoadmapSkillGaps,recommendedRoadmapRole,roadmapTasks} from './lib/roadmap';

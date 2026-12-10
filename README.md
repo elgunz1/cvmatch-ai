@@ -6,7 +6,7 @@ TechConnect Week ’26 üçün CV və vakansiya uyğunluğunu qiymətləndirən 
 
 [Canlı GitHub Pages demosu](https://elgunz1.github.io/cvmatch-ai/) · [Orijinal repo](https://github.com/Turqan522/CvMatch-Ai) · [Komandanın demo ünvanı](https://turqan522.github.io/CvMatch-Ai/)
 
-Bu müstəqil repo orijinal layihənin `d087881` versiyasının mənbə fayllarını ehtiva edir. Orijinal Firebase layihəsinin konfiqurasiyası daşınmayıb. Bulud funksiyalarını işə salmaq üçün öz Firebase Web App məlumatlarını `.env.local` faylında təyin et: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` və lazım olduqda `VITE_FIREBASE_APP_CHECK_SITE_KEY`. GitHub Pages və Netlify demolarında CV analizi brauzerdə işləyir; qeydiyyat, bulud sinxronizasiyası və Gemini xülasəsi həmin demoya daxil deyil.
+Bu müstəqil repo orijinal layihənin `d087881` versiyasının mənbə fayllarını ehtiva edir. Orijinal Firebase layihəsinin konfiqurasiyası daşınmayıb. Bulud funksiyalarını işə salmaq üçün öz Firebase Web App məlumatlarını `.env.local` faylında təyin et: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` və lazım olduqda `VITE_FIREBASE_APP_CHECK_SITE_KEY`. GitHub Pages giriş səhifəsi Netlify-dakı tətbiqə keçid verir; hazır CV analizi hesabla girişdən sonra brauzerdə işləyir.
 
 ## Hazır funksiyalar
 
@@ -22,9 +22,9 @@ Bu müstəqil repo orijinal layihənin `d087881` versiyasının mənbə fayllar�
 - 4 slayddan ibarət təqdimat: `/pitch.html`; təqdimatın PDF-ə çapı
 - İstəyə bağlı FastAPI backend: `/api/parse-cv`, `/api/analyze`, `/api/optimize`, `/api/export`, `/api/health`
 
-## Netlify (statik demo)
+## Netlify (hesabla giriş)
 
-Repo Netlify-a qoşulduqda build əmri və çıxış qovluğu `netlify.toml` faylından oxunur. Sayt qeydiyyatsız demo rejimində işləyir və ayrıca Firebase və ya Gemini açarı tələb etmir.
+Repo Netlify-a qoşulduqda build əmri və çıxış qovluğu `netlify.toml` faylından oxunur. [Canlı tətbiq](https://shimmering-puffpuff-f1e6df.netlify.app/) Netlify Identity ilə qeydiyyat, e-poçt təsdiqi, giriş və şifrə bərpasını dəstəkləyir. Orijinal Firebase istifadəçi bazası daşınmayıb. CV qaralamaları və müraciətlər bu brauzerdə saxlanılır; Firebase bulud ehtiyat nüsxəsi və Gemini üçün ayrıca konfiqurasiya tələb olunur.
 
 ## Vercel (statik demo)
 

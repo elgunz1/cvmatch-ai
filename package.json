@@ -11,6 +11,7 @@
     "test": "vitest run src"
   },
   "dependencies": {
+    "@netlify/identity": "2.0.1",
     "@tailwindcss/vite": "^4.1.0",
     "docx": "^9.5.1",
     "firebase": "^12.19.0",

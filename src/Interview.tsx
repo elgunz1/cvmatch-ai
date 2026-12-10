@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from 'react';
-import {getAI,getGenerativeModel,GoogleAIBackend} from 'firebase/ai';
+import {getAI,getGenerativeModel,GoogleAIBackend} from './projectAI';
 import {Bot,LoaderCircle,RotateCcw,ShieldCheck,Volume2} from 'lucide-react';
 import {app} from './firebase';
 import VoiceInput from './VoiceInput';

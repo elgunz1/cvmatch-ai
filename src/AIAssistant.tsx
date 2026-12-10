@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {getAI,getGenerativeModel,GoogleAIBackend} from 'firebase/ai';
+import {getAI,getGenerativeModel,GoogleAIBackend} from './projectAI';
 import {ArrowUpRight,Bot,LoaderCircle,Send,ShieldCheck,Sparkles,Trash2,UserRound} from 'lucide-react';
 import {app} from './firebase';
 import './assistant.css';

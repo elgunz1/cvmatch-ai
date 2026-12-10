@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react';
-import {getAI,getGenerativeModel,GoogleAIBackend} from 'firebase/ai';
+import {getAI,getGenerativeModel,GoogleAIBackend} from './projectAI';
 import {app} from './firebase';
 import {CheckCircle2,ClipboardCheck,FileSearch,Lightbulb,RefreshCw,ShieldCheck,Sparkles,Target} from 'lucide-react';
 import {compareJob,evaluateCV} from './lib/careerInsights';

@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {getAI,getGenerativeModel,GoogleAIBackend} from 'firebase/ai';
+import {getAI,getGenerativeModel,GoogleAIBackend} from './projectAI';
 import {Check,Copy,Download,FilePenLine,LoaderCircle,RefreshCw,Sparkles} from 'lucide-react';
 import {app} from './firebase';
 import {basicLetter,letterPrompt,type LetterLanguage,type LetterTone} from './lib/coverLetter';

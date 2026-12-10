@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {getAI,getGenerativeModel,GoogleAIBackend} from 'firebase/ai';
+import {getAI,getGenerativeModel,GoogleAIBackend} from './projectAI';
 import {Check,Copy,Download,FileText,Languages,Sparkles,ShieldCheck} from 'lucide-react';
 import {app} from './firebase';
 import {CV_TEMPLATES,downloadDocx,downloadPdf,type CVTemplate} from './lib/exporters';
